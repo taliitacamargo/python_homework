@@ -20,7 +20,7 @@ try:
         for row in cursor.fetchall():
             print("Task 1: ", row)
 
-        #Task 2
+        # Task 2
         cursor.execute("""SELECT c.customer_name, AVG(sub.total_price) AS average_total_price
         FROM customers c
         LEFT JOIN (
@@ -81,7 +81,6 @@ try:
             print("Transaction failed: ", e)
 
         else:
-            # Only runs if the transaction committed, so order_id is set
             cursor.execute("""
                 SELECT li.line_item_id, li.quantity, p.product_name
                 FROM line_items li
@@ -102,10 +101,6 @@ try:
         """)
         for row in cursor.fetchall():
             print("Task 4: ", row)
-
-
-        # Task 4:
-        
 
 except sqlite3.Error as e:
     print(f"A database error occurred: {e}")
